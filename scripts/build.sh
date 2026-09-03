@@ -67,4 +67,4 @@ assert_metadata "\"model\": \"aspect-unit-definition@${MODEL_RANGE}\"" model
 node scripts/distpacker.js dist/$1 iqb-$1-aspect-$2.html
 
 # Copy final file to dist root
-mv dist/$1/iqb-$1-aspect-$2.html dist/
+mv dist/$1/by-$1-aspect-$2.html dist/

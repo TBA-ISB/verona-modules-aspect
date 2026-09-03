@@ -14,6 +14,8 @@ import { MatButtonToggleChange } from '@angular/material/button-toggle';
 import { FORMULA_KEYBOARD_PRESETS } from 'common/modules/math-editor/configs/formula-keyboard-presets.config';
 import { MathKeyboardPreset } from 'common/models/input-element-interfaces';
 
+MathfieldElement.decimalSeparator = ',';
+
 @Component({
   selector: 'aspect-math-input',
   templateUrl: './math-input.component.html',
@@ -41,7 +43,7 @@ export class MathInputComponent implements AfterViewInit, OnChanges {
   /** Held so that the two focusout events of one blur -- the browser's and mathlive's own -- are acted on once. */
   private focusOutTimeout?: ReturnType<typeof setTimeout>;
 
-  constructor(public elementRef: ElementRef) {}
+  constructor(public elementRef: ElementRef) { }
 
   ngAfterViewInit(): void {
     this.setupMathField();
@@ -53,9 +55,28 @@ export class MathInputComponent implements AfterViewInit, OnChanges {
     this.mathFieldElement.readOnly = this.readonly;
     this.mathFieldElement.placeholder = this.placeholder;
     this.mathFieldElement.setValue(this.value || '', { format: 'latex' });
+
+    this.applyMathFieldStyles();
+
     setTimeout(() => {
       this.mathFieldElement.menuItems = [];
     }); // Disable context menu
+  }
+
+  private applyMathFieldStyles(): void {
+    // MathLive keeps the active placeholder selected internally, but the
+    // visual selection is not displayed persistently. Highlight the
+    // selected placeholder glyph instead.
+    const style = document.createElement('style');
+
+    style.textContent = `
+    .ML__selected {
+      background: transparent !important;
+      color: #1976d2 !important;
+    }
+  `;
+
+    this.mathFieldElement.shadowRoot?.appendChild(style);
   }
 
   /** Static and held, so the keyboard registers it exactly once no matter how many math inputs a unit
@@ -120,7 +141,10 @@ export class MathInputComponent implements AfterViewInit, OnChanges {
       ...(this.mathKeyboardPresets.includes('math') ? [FORMULA_KEYBOARD_PRESETS.iqbNumeric] : []),
       ...(this.mathKeyboardPresets.includes('symbols') ? [FORMULA_KEYBOARD_PRESETS.iqbSymbols] : []),
       ...(this.mathKeyboardPresets.includes('latin') ? [FORMULA_KEYBOARD_PRESETS.iqbText] : []),
-      ...(this.mathKeyboardPresets.includes('greek') ? [FORMULA_KEYBOARD_PRESETS.iqbGreek] : [])
+      ...(this.mathKeyboardPresets.includes('greek') ? [FORMULA_KEYBOARD_PRESETS.iqbGreek] : []),
+      ...(this.mathKeyboardPresets.includes('g11math') ? [FORMULA_KEYBOARD_PRESETS.grade11numeric] : []),
+      ...(this.mathKeyboardPresets.includes('g11sym') ? [FORMULA_KEYBOARD_PRESETS.grade11mathsym] : []),
+      ...(this.mathKeyboardPresets.includes('g11greek') ? [FORMULA_KEYBOARD_PRESETS.grade11Greek] : [])
     ];
     const currentLayouts = window.mathVirtualKeyboard.layouts;
     if (currentLayouts.length === layouts.length &&

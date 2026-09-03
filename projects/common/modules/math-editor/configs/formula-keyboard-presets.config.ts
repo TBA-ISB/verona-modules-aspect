@@ -664,6 +664,7 @@ export const FORMULA_KEYBOARD_PRESETS: Record<string, VirtualKeyboardLayout> = {
             },
             {
               label: ' ',
+              insert: '\\:',
               width: 5
             },
             {
@@ -925,6 +926,504 @@ export const FORMULA_KEYBOARD_PRESETS: Record<string, VirtualKeyboardLayout> = {
           class: 'action',
           label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-right /></svg>',
           command: 'performWithFeedback(moveToNextChar)'
+        }
+      ]
+    ]
+  },
+  grade11numeric: {
+    label: '123',
+    labelClass: 'MLK__tex-math',
+    rows: [
+      [
+        {
+          latex: 'x'
+        },
+        {
+          latex: 'y'
+        },
+        {
+          latex: '\\pi'
+        },
+        {
+          latex: '\\%'
+        },
+        '[separator-5]',
+        {
+          latex: '7'
+        },
+        {
+          latex: '8'
+        },
+        {
+          latex: '9'
+        },
+        {
+          label: '×',
+          latex: '\\cdot'
+        },
+        {
+          label: '÷',
+          latex: '\\colon'
+        }
+      ],
+      [
+        {
+          latex: '#@^2}'
+        },
+        {
+          latex: '#@^{#?}'
+        },
+        {
+          latex: '#@_#?'
+        },
+        {
+          latex: '\\frac{#@}{#?}',
+          command: [
+            'insert',
+            '\\frac{#@}{#?}',
+            {
+              selectionMode: 'placeholder'
+            }
+          ]
+        },
+        '[separator-5]',
+        {
+          latex: '4'
+        },
+        {
+          latex: '5'
+        },
+        {
+          latex: '6'
+        },
+        {
+          latex: '+'
+        },
+        {
+          latex: '-'
+        }
+      ],
+      [
+        {
+          latex: '<'
+        },
+        {
+          latex: '>'
+        },
+        {
+          latex: '\\left(#0\\right)'
+        },
+        {
+          latex: '\\vert'
+        },
+        '[separator-5]',
+        {
+          latex: '1'
+        },
+        {
+          latex: '2'
+        },
+        {
+          latex: '3'
+        },
+        {
+          latex: '='
+        },
+        {
+          class: 'action bottom right',
+          width: 1.0,
+          command: 'performWithFeedback(deleteBackward)',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-delete-backward /></svg>'
+        }
+      ],
+      [
+        {
+          label: '≤',
+          latex: '\\le'
+        },
+        {
+          label: '≥',
+          latex: '\\ge'
+        },
+        {
+          latex: '\\sqrt{#0}'
+        },
+        {
+          latex: '\\sqrt[#0]{#?}}'
+        },
+        '[separator-5]',
+        {
+          label: ',',
+          latex: '{,}'
+        },
+        {
+          latex: '0'
+        },
+        {
+          class: 'action',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-left /></svg>',
+          command: 'performWithFeedback(moveToPreviousChar)'
+        },
+        {
+          class: 'action',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-right /></svg>',
+          command: 'performWithFeedback(moveToNextChar)'
+        },
+        {
+          class: 'action bottom right',
+          width: 1.0,
+          command: 'performWithFeedback(addRowAfter)',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-commit /></svg>'
+        }
+      ]
+    ]
+  },
+  grade11mathsym: {
+    label: '&infin;&#8660;&isin;',
+    labelClass: 'MLK__tex',
+    rows: [
+      [
+        {
+          latex: '\\left[#0\\right]'
+        },
+        {
+          latex: '\\sin',
+        },
+        {
+          latex: '\\cos',
+        },
+        {
+          latex: '\\tan',
+        },
+        '[separator-5]',
+        {
+          latex: '\\degree'
+        },
+        {
+          latex: '\\sphericalangle'
+        },
+        {
+          latex: '\\mathord{\\overline{#@}}'
+        },
+        {
+          latex: '\\perp'
+        },
+        {
+          latex: '\\parallel'
+        }
+      ],
+      [
+        {
+          latex: '\\left[#0\\right['
+        },
+        {
+          latex: '\\log_{#?}#?'
+        },
+        {
+          latex: '\\lim_{x\\to #?}#?'
+        },
+        {
+          latex: '\\infty',
+        },
+        '[separator-5]',
+        {
+          latex: '\\cap'
+        },
+        {
+          latex: '\\cup'
+        },
+        {
+          latex: '\\subset'
+        },
+        {
+          latex: '\\subseteq'
+        },
+        {
+          latex: '\\setminus'
+        }
+      ],
+      [
+        {
+          latex: '\\left]#0\\right]'
+        },
+        '\\left\\vert#0\\right\\vert',
+        {
+          latex: '\\rightarrow',
+        },
+        {
+          latex: '\\Rightarrow',
+        },
+        '[separator-5]',
+        {
+          latex: '\\land'
+        },
+        {
+          latex: '\\lor'
+        },
+        {
+          latex: '\\in'
+        },
+        {
+          latex: '\\notin'
+        },
+        {
+          class: 'action bottom right',
+          width: 1.0,
+          command: 'performWithFeedback(deleteBackward)',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-delete-backward /></svg>'
+        }
+      ],
+      [
+        {
+          latex: '\\left]#0\\right['
+        },
+        '\\left\\{#0\\right\\}',
+        {
+          latex: '\\mapsto',
+        },
+        {
+          latex: '\\Leftrightarrow',
+        },
+        '[separator-5]',
+        {
+          latex: "#@^\\prime"
+        },
+        {
+          latex: "#@^{\\prime\\prime}"
+        },
+        {
+          class: 'action',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-left /></svg>',
+          command: 'performWithFeedback(moveToPreviousChar)'
+        },
+        {
+          class: 'action',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-right /></svg>',
+          command: 'performWithFeedback(moveToNextChar)'
+        },
+        {
+          class: 'action bottom right',
+          width: 1.0,
+          command: 'performWithFeedback(addRowAfter)',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-commit /></svg>'
+        }
+      ]
+    ]
+  },
+  grade11Greek: {
+    label: '&alpha;&#8469;&euro;',
+    labelClass: 'MLK__tex-math',
+    rows: [
+      [
+        {
+          label: '<i>&alpha;</i>',
+          class: 'MLK__tex',
+          insert: '\\alpha',
+          aside: 'alpha'
+        },
+        {
+          label: '<i>&beta;</i>',
+          class: 'MLK__tex',
+          insert: '\\beta',
+          aside: 'beta'
+        },
+        {
+          label: '<i>&gamma;</i>',
+          class: 'MLK__tex',
+          insert: '\\gamma',
+          aside: 'gamma'
+        },
+        {
+          label: '<i>&delta;</i>',
+          class: 'MLK__tex',
+          insert: '\\delta',
+          aside: 'delta'
+        },
+        '[separator-5]',
+        {
+          latex: '\\N',
+          variants: [
+            {
+              latex: '\\N'
+            },
+            {
+              latex: '\\N_0'
+            }
+          ]
+        },
+        '[separator-5]',
+        {
+          latex: '\\pm'
+        },
+        {
+          latex: '\\approx'
+        },
+        {
+          latex: '.'
+        },
+        {
+          latex: '!'
+        }
+      ],
+      [
+        {
+          label: '<i>&#x03f5;</i>',
+          class: 'MLK__tex',
+          insert: '\\epsilon',
+          aside: 'epsilon'
+        },
+        {
+          label: '<i>&eta;</i>',
+          class: 'MLK__tex',
+          insert: '\\eta',
+          aside: 'eta'
+        },
+        {
+          label: '<i>&lambda;</i>',
+          class: 'MLK__tex',
+          insert: '\\lambda',
+          aside: 'lambda'
+        },
+        {
+          label: '<i>&mu;</i>',
+          class: 'MLK__tex',
+          insert: '\\mu',
+          aside: 'mu'
+        },
+        '[separator-5]',
+        {
+          latex: '\\Z',
+        },
+        '[separator-5]',
+        {
+          latex: '\\mp'
+        },
+        {
+          latex: '≙'
+        },
+        {
+          latex: ';'
+        },
+        {
+          latex: '?'
+        }
+      ],
+      [
+        {
+          label: '<i>&pi;</i>',
+          class: 'MLK__tex',
+          insert: '\\pi',
+          aside: 'pi'
+        },
+        {
+          label: '<i>&rho;</i>',
+          class: 'MLK__tex',
+          insert: '\\rho',
+          aside: 'rho'
+        },
+        {
+          label: '<i>&sigma;</i>',
+          class: 'MLK__tex',
+          insert: '\\sigma',
+          aside: 'sigma'
+        },
+        {
+          label: '<i>&#x03c6;</i>',
+          class: 'MLK__tex',
+          insert: '\\varphi',
+          aside: 'phi var.'
+        },
+        '[separator-5]',
+        {
+          latex: '\\Q',
+          variants: [
+            {
+              latex: '\\Q'
+            },
+            {
+              latex: '\\Q^+'
+            },
+            {
+              latex: '\\Q^+_0'
+            }
+          ]
+        },
+        '[separator-5]',
+        {
+          latex: '\\$'
+        },
+        {
+          latex: '\\ne'
+        },
+        {
+          latex: ':'
+        },
+        {
+          class: 'action bottom right',
+          width: 1.0,
+          command: 'performWithFeedback(deleteBackward)',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-delete-backward /></svg>'
+        }
+      ],
+      [
+        {
+          label: '<i>&omega;</i>',
+          class: 'MLK__tex',
+          insert: '\\omega',
+          aside: 'omega'
+        },
+        {
+          label: '<i>&Delta;</i>',
+          class: 'MLK__tex',
+          insert: '\\Delta',
+          aside: 'Delta'
+        },
+        {
+          label: '<i>&Omega;</i>',
+          class: 'MLK__tex',
+          insert: '\\Omega',
+          aside: 'Omega'
+        },
+        {
+          label: '<i>&Sigma;</i>',
+          class: 'MLK__tex',
+          insert: '\\Sigma',
+          aside: 'Sigma'
+        },
+        '[separator-5]',
+        {
+          latex: '\\R',
+          variants: [
+            {
+              latex: '\\R'
+            },
+            {
+              latex: '\\R^+'
+            },
+            {
+              latex: '\\R^+_0'
+            }
+          ]
+        },
+        '[separator-5]',
+        {
+          latex: '\\euro'
+        },
+        {
+          class: 'action',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-left /></svg>',
+          command: 'performWithFeedback(moveToPreviousChar)'
+        },
+        {
+          class: 'action',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-right /></svg>',
+          command: 'performWithFeedback(moveToNextChar)'
+        },
+        {
+          class: 'action bottom right',
+          width: 1.0,
+          command: 'performWithFeedback(addRowAfter)',
+          label: '<svg class=svg-glyph><use xlink:href=#svg-commit /></svg>'
         }
       ]
     ]

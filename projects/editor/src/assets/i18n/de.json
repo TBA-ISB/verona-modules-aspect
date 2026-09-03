@@ -99,7 +99,7 @@
   },
   "visibilityRule": {
     "contains": "Enthält",
-    "pattern":  "Muster",
+    "pattern": "Muster",
     "minLength": "Minimale Länge",
     "maxLength": "Maximale Länge"
   },
@@ -409,7 +409,10 @@
     "symbols": "Mathematische Symbole",
     "physics": "Physik",
     "latin": "Lateinische Buchstaben",
-    "greek": "Griechische Buchstaben"
+    "greek": "Griechische Buchstaben",
+    "g11math": "Grundrechenarten Jgst 11",
+    "g11sym": "Funktionen, Mengen, Geometrie Jgst 11",
+    "g11greek": "Griechische Buchstaben und Symbole Jgst 11"
   },
   "hotspot": {
     "top": "Abstand von oben",

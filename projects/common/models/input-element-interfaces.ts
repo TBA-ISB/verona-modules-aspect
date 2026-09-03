@@ -46,13 +46,13 @@ export interface ValueChangeElement {
 }
 
 export type InputAssistancePreset = null | 'french' | 'numbers' | 'decimals' | 'numbersAndOperators' |
-'numbersAndBasicOperators' | 'comparisonOperators' | 'chemicalEquation' | 'squareDashDot' | 'placeValue' |
-'space' | 'comma' | 'custom';
+  'numbersAndBasicOperators' | 'comparisonOperators' | 'chemicalEquation' | 'squareDashDot' | 'placeValue' |
+  'space' | 'comma' | 'custom';
 
 export const INPUT_ASSISTANCE_CUSTOM_STYLES = ['small', 'medium', 'large'] as const;
 export type InputAssistanceCustomStyle = typeof INPUT_ASSISTANCE_CUSTOM_STYLES[number];
 
-export const MATH_KEYBOARD_PRESETS = ['math', 'symbols', 'physics', 'latin', 'greek'] as const;
+export const MATH_KEYBOARD_PRESETS = ['math', 'symbols', 'physics', 'latin', 'greek', 'g11math', 'g11sym', 'g11greek'] as const;
 export type MathKeyboardPreset = typeof MATH_KEYBOARD_PRESETS[number];
 
 export interface KeyInputElementProperties {

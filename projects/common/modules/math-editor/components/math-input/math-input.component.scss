@@ -1,11 +1,12 @@
 mat-button-toggle-group {
   height: auto;
 }
+
 :host ::ng-deep .full-width math-field {
   display: block;
 }
 
-.inline-block{
+.inline-block {
   display: inline-block;
   /* Formel-Segmente nie breiter als der umgebende Bereich werden lassen;
      überlange Formeln scrollen dann intern (#1076) */
@@ -15,18 +16,29 @@ mat-button-toggle-group {
 :host ::ng-deep math-field {
   max-width: 100%;
   box-sizing: border-box;
+
+  --caret-color: #1976d2;
+  --selection-background-color: #90caf9;
+  --selection-color: #000;
+  --placeholder-color: #1976d2;
+  --placeholder-opacity: 1;
+
+  --contains-highlight-background-color: #bbdefb;
 }
 
-:host ::ng-deep  math-field::part(virtual-keyboard-toggle) {
+:host ::ng-deep math-field::part(virtual-keyboard-toggle) {
   display: none;
 }
+
 :host ::ng-deep math-field::part(menu-toggle) {
   display: none;
 }
+
 :host ::ng-deep .read-only math-field {
   outline: unset;
   border: unset;
 }
+
 :host ::ng-deep .mat-button-toggle-label-content {
   line-height: unset;
 }
