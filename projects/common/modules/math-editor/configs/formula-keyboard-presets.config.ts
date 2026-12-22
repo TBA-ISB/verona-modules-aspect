@@ -676,6 +676,12 @@ export const FORMULA_KEYBOARD_PRESETS: Record<string, VirtualKeyboardLayout> = {
               class: 'action',
               label: '<svg class=svg-glyph><use xlink:href=#svg-arrow-right /></svg>',
               command: 'performWithFeedback(moveToNextChar)'
+            },
+            {
+              class: 'action bottom right',
+              width: 1.0,
+              command: 'performWithFeedback(addRowAfter)',
+              label: '<svg class=svg-glyph><use xlink:href=#svg-commit /></svg>'
             }
           ]
         ],

@@ -56,6 +56,11 @@ export class MathInputComponent implements AfterViewInit, OnChanges {
     this.mathFieldElement.placeholder = this.placeholder;
     this.mathFieldElement.setValue(this.value || '', { format: 'latex' });
 
+    this.mathFieldElement.keybindings =
+      this.mathFieldElement.keybindings.filter(
+        binding => binding.key !== 'Enter'
+      );
+
     this.applyMathFieldStyles();
 
     setTimeout(() => {

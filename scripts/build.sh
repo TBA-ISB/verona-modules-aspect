@@ -64,7 +64,7 @@ assert_metadata "\"version\": \"$2\"" version
 assert_metadata "\"model\": \"aspect-unit-definition@${MODEL_RANGE}\"" model
 
 # Create final file by merging intermediate files into index.html
-node scripts/distpacker.js dist/$1 iqb-$1-aspect-$2.html
+node scripts/distpacker.js dist/$1 by-$1-aspect-$2.html
 
 # Copy final file to dist root
 mv dist/$1/by-$1-aspect-$2.html dist/
